@@ -1116,6 +1116,74 @@
                 font-size: 13px;
             }
         }
+
+        /* ========== ACCESSIBILITY & THEME POLISH ========== */
+        :focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 3px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Dark theme is opt-in and persisted per browser. */
+        body[data-theme="dark"] {
+            color-scheme: dark;
+            --bg: #10131b;
+            --bg-card: #191e29;
+            --primary: #edf0f7;
+            --primary-light: #d8deeb;
+            --accent: #f08b70;
+            --accent-light: #49332f;
+            --accent-dark: #ffad95;
+            --muted: #a6afc0;
+            --muted-light: #7e899d;
+            --surface: #232a38;
+            --success: #35b6a4;
+            --warning: #d6ad55;
+            --shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
+            --shadow-hover: 0 14px 40px rgba(0, 0, 0, 0.34);
+        }
+        body[data-theme="dark"] header {
+            background: rgba(16, 19, 27, 0.94);
+            border-bottom-color: rgba(255, 255, 255, 0.08);
+        }
+        body[data-theme="dark"] #mobileMenu {
+            background: #151a24;
+            border-top-color: rgba(255, 255, 255, 0.08);
+        }
+        body[data-theme="dark"] .search-wrap:focus-within {
+            background: #191e29;
+        }
+        body[data-theme="dark"] .btn-outline {
+            border-color: rgba(237, 240, 247, 0.22);
+        }
+        body[data-theme="dark"] .cart-count {
+            border-color: #191e29;
+        }
+        body[data-theme="dark"] .product-card .wish-btn {
+            background: rgba(25, 30, 41, 0.92);
+            color: var(--primary);
+        }
+        body[data-theme="dark"] .newsletter,
+        body[data-theme="dark"] .newsletter-section {
+            background: #191e29;
+        }
+        body[data-theme="dark"] footer {
+            background: #0b0e14;
+        }
+        #themeToggle {
+            border: 1px solid transparent;
+        }
+        #themeToggle:hover {
+            border-color: var(--accent-light);
+        }
+
     </style>
 </head>
 
@@ -1151,6 +1219,8 @@
                 </div>
 
                 <div class="header-actions">
+                    <button class="icon-btn" id="themeToggle" type="button" title="Switch to dark mode" aria-label="Switch to dark mode" aria-pressed="false"><i class="fas fa-moon" aria-hidden="true"></i></button>
+                    
                     <button class="icon-btn" title="Account" aria-label="Account"><i class="far fa-user"></i></button>
                     <button class="icon-btn" title="Wishlist" aria-label="Wishlist"><i class="far fa-heart"></i></button>
                     <div class="cart-wrap">
@@ -1615,6 +1685,30 @@
         // ============================================================
         // EVENT BINDINGS
         // ============================================================
+
+        // Theme preference: restore the saved choice and keep the toggle accessible.
+        const themeToggle = document.getElementById('themeToggle');
+        const savedTheme = localStorage.getItem('nexusShopTheme');
+        const systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+        function applyTheme(theme) {
+            const isDark = theme === 'dark';
+            document.body.dataset.theme = isDark ? 'dark' : 'light';
+            themeToggle.innerHTML = isDark
+                ? '<i class="fas fa-sun" aria-hidden="true"></i>'
+                : '<i class="fas fa-moon" aria-hidden="true"></i>';
+            const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+            themeToggle.setAttribute('aria-label', label);
+            themeToggle.setAttribute('title', label);
+            themeToggle.setAttribute('aria-pressed', String(isDark));
+        }
+
+        applyTheme(savedTheme || (systemPrefersDark ? 'dark' : 'light'));
+        themeToggle.addEventListener('click', () => {
+            const nextTheme = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('nexusShopTheme', nextTheme);
+            applyTheme(nextTheme);
+        });
 
         // Search
         searchBtn.addEventListener('click', () => filterProducts(searchInput.value));
