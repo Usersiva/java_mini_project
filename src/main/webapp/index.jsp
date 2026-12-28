@@ -12,18 +12,19 @@
     <style>
         /* ========== ROOT VARIABLES ========== */
         :root {
-            --bg: #fafaf8;
+            /* Refined architectural palette: warm stone, graphite and muted brass */
+            --bg: #f3f1ec;
             --bg-card: #ffffff;
-            --primary: #1a1a2e;
-            --primary-light: #2d2d44;
-            --accent: #e07a5f;
-            --accent-light: #f4d0c4;
-            --accent-dark: #c05a3e;
-            --muted: #6b6b7a;
-            --muted-light: #a0a0b0;
-            --surface: #f0efed;
-            --success: #2a9d8f;
-            --warning: #e9c46a;
+            --primary: #202a32;
+            --primary-light: #34434d;
+            --accent: #ad8752;
+            --accent-light: #e8dfd0;
+            --accent-dark: #89683e;
+            --muted: #65717a;
+            --muted-light: #929b9f;
+            --surface: #e8e6e0;
+            --success: #438477;
+            --warning: #c49a55;
             --radius: 16px;
             --radius-sm: 10px;
             --shadow: 0 4px 24px rgba(26, 26, 46, 0.06);
@@ -349,7 +350,7 @@
             border-radius: var(--radius);
             overflow: hidden;
             margin: 20px 24px 0;
-            background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%);
+            background: linear-gradient(135deg, #202a32 0%, #34434d 100%);
         }
         .hero::before {
             content: '';
@@ -1134,18 +1135,18 @@
         /* Dark theme is opt-in and persisted per browser. */
         body[data-theme="dark"] {
             color-scheme: dark;
-            --bg: #10131b;
-            --bg-card: #191e29;
-            --primary: #edf0f7;
-            --primary-light: #d8deeb;
-            --accent: #f08b70;
-            --accent-light: #49332f;
-            --accent-dark: #ffad95;
-            --muted: #a6afc0;
-            --muted-light: #7e899d;
-            --surface: #232a38;
-            --success: #35b6a4;
-            --warning: #d6ad55;
+            --bg: #11171b;
+            --bg-card: #1b2429;
+            --primary: #edf0ec;
+            --primary-light: #d4ddd8;
+            --accent: #c5a16b;
+            --accent-light: #40382d;
+            --accent-dark: #dfbd87;
+            --muted: #aab5b4;
+            --muted-light: #7f8d8d;
+            --surface: #263238;
+            --success: #62b09a;
+            --warning: #d2ad70;
             --shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
             --shadow-hover: 0 14px 40px rgba(0, 0, 0, 0.34);
         }
@@ -1198,7 +1199,7 @@
                 </button>
                 <a class="brand" href="#">
                     <em class="fas fa-store-alt"></em>
-                    <span>Nexus<span class="accent">Shop</span></span>
+                    <span>TVS <span class="accent">Battala Shop</span></span>
                 </a>
             </div>
 
@@ -1415,7 +1416,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                &copy; <span id="year"></span> NexusShop. All rights reserved.
+                &copy; <span id="year"></span> TVS Battala Shop. All rights reserved.
             </div>
         </div>
     </footer>
@@ -1795,7 +1796,7 @@
             }
         });
 
-        console.log('🚀 NexusShop — user‑friendly e‑commerce demo loaded.');
+        console.log('🚀 TVS Battala Shop — user-friendly e-commerce demo loaded.');
     </script>
 
 </body>
