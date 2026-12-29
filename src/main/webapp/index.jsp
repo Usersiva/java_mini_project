@@ -1491,7 +1491,21 @@
         // ============================================================
         // STATE
         // ============================================================
-        let cartCount = 0;
+        const CART_STORAGE_KEY = 'tvsBattalaCart';
+        let cartItems = [];
+        try {
+            const savedCart = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || '[]');
+            cartItems = Array.isArray(savedCart) ? savedCart : [];
+        } catch (error) {
+            cartItems = [];
+        }
+        let cartCount = cartItems.reduce((total, item) => total + Number(item.quantity || 0), 0);
+
+        function saveCart() {
+            localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems));
+            cartCount = cartItems.reduce((total, item) => total + Number(item.quantity || 0), 0);
+            updateCartCount();
+        }
 
         // ============================================================
         // DOM REFS
@@ -1623,8 +1637,20 @@
         function addToCart(productId, btnEl) {
             const p = PRODUCTS.find(x => x.id === productId);
             if (!p) return;
-            cartCount++;
-            updateCartCount();
+            const existingItem = cartItems.find(item => item.id === p.id);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cartItems.push({
+                    id: p.id,
+                    title: p.title,
+                    price: p.price,
+                    image: p.img,
+                    category: p.category,
+                    quantity: 1
+                });
+            }
+            saveCart();
 
             if (btnEl) {
                 const orig = btnEl.innerHTML;
@@ -1742,8 +1768,8 @@
 
         // Deal buy
         document.getElementById('buyDeal').addEventListener('click', function() {
-            cartCount++;
-            updateCartCount();
+            const dealProduct = PRODUCTS.find(product => product.id === 7);
+            if (dealProduct) addToCart(dealProduct.id);
             const orig = this.innerHTML;
             this.innerHTML = '<i class="fas fa-check"></i> Added!';
             this.style.background = 'var(--success)';
@@ -1772,9 +1798,9 @@
             }, 3500);
         });
 
-        // Cart button click feedback
+        // Open the dedicated cart page.
         document.getElementById('cartBtn').addEventListener('click', () => {
-            alert(`🛒 Your cart has ${cartCount} item${cartCount !== 1 ? 's' : ''}.`);
+            window.location.href = 'cart.jsp';
         });
 
         // Year in footer
