@@ -1185,6 +1185,36 @@
             border-color: var(--accent-light);
         }
 
+        /* ========== PROFILE TAB ========== */
+        .profile-section { scroll-margin-top: 90px; }
+        .profile-status { display:inline-flex; align-items:center; gap:8px; padding:9px 14px; border-radius:999px; background:var(--accent-light); color:var(--accent-dark); font-size:12px; font-weight:700; }
+        .profile-layout { display:grid; grid-template-columns:.85fr 1.5fr; gap:20px; }
+        .profile-card { background:var(--bg-card); border:1px solid rgba(120,130,130,.13); border-radius:var(--radius); padding:30px; box-shadow:var(--shadow); }
+        .profile-summary { background:linear-gradient(145deg,var(--primary) 0%,#34434d 100%); color:#fff; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; min-height:310px; }
+        .profile-avatar { width:76px; height:76px; border-radius:24px; display:grid; place-items:center; background:rgba(197,161,107,.2); color:#e0bd88; font-size:30px; border:1px solid rgba(224,189,136,.35); margin-bottom:22px; }
+        .profile-eyebrow { color:var(--accent); font-size:10px; letter-spacing:1.3px; font-weight:800; }
+        .profile-identity h3 { font-size:25px; margin:7px 0; color:#fff; }
+        .profile-identity p { color:rgba(255,255,255,.68); font-size:13px; line-height:1.6; }
+        .profile-divider { width:100%; height:1px; background:rgba(255,255,255,.16); margin:26px 0 18px; }
+        .profile-metrics { display:flex; gap:36px; }
+        .profile-metrics div { display:flex; flex-direction:column; gap:3px; }
+        .profile-metrics strong { font-size:21px; color:#fff; }
+        .profile-metrics span { color:rgba(255,255,255,.65); font-size:11px; }
+        .profile-card-heading { display:flex; justify-content:space-between; align-items:center; margin-bottom:25px; }
+        .profile-card-heading h3 { margin-top:5px; font-size:21px; }
+        .profile-icon { width:44px; height:44px; display:grid; place-items:center; border-radius:13px; background:var(--accent-light); color:var(--accent-dark); font-size:18px; }
+        .profile-detail-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+        .profile-detail { display:flex; flex-direction:column; gap:6px; padding-bottom:14px; border-bottom:1px solid var(--surface); }
+        .profile-detail span { color:var(--muted); font-size:12px; }
+        .profile-detail strong { color:var(--primary); font-size:14px; }
+        .profile-active { color:var(--success)!important; }
+        .profile-active i { font-size:8px; vertical-align:middle; }
+        .profile-note { display:flex; gap:10px; align-items:flex-start; margin:22px 0; padding:13px 15px; border-radius:10px; background:var(--surface); color:var(--muted); font-size:12px; line-height:1.6; }
+        .profile-note i { color:var(--accent); margin-top:3px; }
+        .profile-shop-link { font-size:13px; padding:10px 18px; }
+        @media (max-width:768px) { .profile-layout { grid-template-columns:1fr; } .profile-card { padding:22px; } .profile-summary { min-height:270px; } .profile-detail-grid { gap:15px; } }
+        @media (max-width:420px) { .profile-detail-grid { grid-template-columns:1fr; } .profile-status { font-size:10px; } }
+
     </style>
 </head>
 
@@ -1210,6 +1240,7 @@
                     <li><a href="#products"><i class="fas fa-fire"></i> Trending</a></li>
                     <li><a href="#deals"><i class="fas fa-tag"></i> Deals</a></li>
                     <li><a href="#testimonials"><i class="fas fa-star"></i> Reviews</a></li>
+                    <li><a href="#profile"><i class="far fa-user-circle"></i> Profile</a></li>
                 </ul>
             </nav>
 
@@ -1222,7 +1253,7 @@
                 <div class="header-actions">
                     <button class="icon-btn" id="themeToggle" type="button" title="Switch to dark mode" aria-label="Switch to dark mode" aria-pressed="false"><i class="fas fa-moon" aria-hidden="true"></i></button>
                     
-                    <button class="icon-btn" title="Account" aria-label="Account"><i class="far fa-user"></i></button>
+                    <a class="icon-btn" href="#profile" title="My profile" aria-label="My profile"><i class="far fa-user"></i></a>
                     <button class="icon-btn" title="Wishlist" aria-label="Wishlist"><i class="far fa-heart"></i></button>
                     <div class="cart-wrap">
                         <button class="icon-btn" id="cartBtn" title="Cart" aria-label="Cart">
@@ -1243,7 +1274,7 @@
                     <li><a href="#products"><i class="fas fa-fire"></i> Trending</a></li>
                     <li><a href="#deals"><i class="fas fa-tag"></i> Deals</a></li>
                     <li><a href="#testimonials"><i class="fas fa-star"></i> Reviews</a></li>
-                    <li><a href="#"><i class="far fa-user"></i> Account</a></li>
+                    <li><a href="#profile"><i class="far fa-user-circle"></i> Profile</a></li>
                     <li><a href="#"><i class="far fa-heart"></i> Wishlist</a></li>
                 </ul>
             </div>
@@ -1349,6 +1380,48 @@
                     </div>
                 </div>
                 <div class="testimonials-scroll" id="testimonialsList"></div>
+            </div>
+        </section>
+
+        <!-- CUSTOMER PROFILE -->
+        <section class="section profile-section" id="profile" aria-labelledby="profile-title">
+            <div class="container">
+                <div class="section-header">
+                    <div class="title-group">
+                        <h2 id="profile-title">Your Profile</h2>
+                        <p>Manage your shopping account and view your activity</p>
+                    </div>
+                    <span class="profile-status"><i class="fas fa-shield-alt"></i> Guest account</span>
+                </div>
+                <div class="profile-layout">
+                    <article class="profile-card profile-summary">
+                        <div class="profile-avatar"><i class="fas fa-user"></i></div>
+                        <div class="profile-identity">
+                            <span class="profile-eyebrow">WELCOME TO TVS BATTALA SHOP</span>
+                            <h3>Guest Shopper</h3>
+                            <p>Sign in details are not connected in this demo.</p>
+                        </div>
+                        <div class="profile-divider"></div>
+                        <div class="profile-metrics">
+                            <div><strong id="profileCartCount">0</strong><span>Items in cart</span></div>
+                            <div><strong>24/7</strong><span>Shop anytime</span></div>
+                        </div>
+                    </article>
+                    <article class="profile-card profile-details">
+                        <div class="profile-card-heading">
+                            <div><span class="profile-eyebrow">ACCOUNT OVERVIEW</span><h3>Personal details</h3></div>
+                            <span class="profile-icon"><i class="far fa-id-card"></i></span>
+                        </div>
+                        <div class="profile-detail-grid">
+                            <div class="profile-detail"><span>Account name</span><strong>Guest Shopper</strong></div>
+                            <div class="profile-detail"><span>Email address</span><strong>Not provided</strong></div>
+                            <div class="profile-detail"><span>Membership</span><strong>Guest</strong></div>
+                            <div class="profile-detail"><span>Account status</span><strong class="profile-active"><i class="fas fa-circle"></i> Active session</strong></div>
+                        </div>
+                        <div class="profile-note"><i class="fas fa-info-circle"></i> This is a front-end demo profile. Login, registration and server-side account storage can be integrated as a next step.</div>
+                        <a class="btn btn-primary profile-shop-link" href="#products"><i class="fas fa-shopping-bag"></i> Continue shopping</a>
+                    </article>
+                </div>
             </div>
         </section>
 
@@ -1629,6 +1702,8 @@
 
         function updateCartCount() {
             cartCountEl.textContent = cartCount;
+            const profileCartCount = document.getElementById('profileCartCount');
+            if (profileCartCount) profileCartCount.textContent = cartCount;
             // animate
             cartCountEl.style.transform = 'scale(1.3)';
             setTimeout(() => cartCountEl.style.transform = 'scale(1)', 200);
