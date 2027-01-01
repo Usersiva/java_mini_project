@@ -343,6 +343,41 @@
             color: var(--muted);
         }
 
+
+        /* Header spacing: keep the brand, navigation and actions in their own lanes. */
+        .header-inner { gap: 18px; }
+        .header-inner > div:first-child { flex: 0 0 auto; min-width: max-content; }
+        nav.main-nav { flex: 1 1 auto; min-width: 0; }
+        nav.main-nav ul { justify-content: center; flex-wrap: nowrap; gap: 2px; }
+        nav.main-nav li { flex: 0 0 auto; }
+        nav.main-nav li a { white-space: nowrap; padding: 9px 11px; gap: 7px; }
+        .nav-emoji { font-size: 17px; line-height: 1; }
+        .brand-emoji { font-size: 27px; line-height: 1; }
+        .header-inner > div:last-of-type { flex: 0 1 auto; min-width: 0; }
+        .search-wrap { min-width: 145px; width: clamp(145px, 16vw, 205px); }
+        .header-actions { flex: 0 0 auto; }
+        .header-actions .icon-btn { font-size: 20px; }
+        @media (max-width: 1180px) {
+            nav.main-nav { display: none; }
+            .mobile-toggle { display: grid; place-items: center; }
+            .header-inner { justify-content: space-between; }
+            .search-wrap { width: clamp(130px, 22vw, 190px); min-width: 130px; }
+        }
+        @media (max-width: 768px) {
+            .header-inner { gap: 8px; }
+            .header-inner > div:last-of-type { gap: 5px !important; }
+            .search-wrap { min-width: 0; width: clamp(105px, 28vw, 170px); padding-left: 11px; padding-right: 9px; }
+            .header-actions { gap: 1px; }
+            .header-actions .icon-btn { width: 34px; height: 38px; font-size: 17px; }
+            .brand { font-size: 18px; gap: 6px; }
+            .brand-emoji { font-size: 23px; }
+        }
+        @media (max-width: 420px) {
+            .search-wrap { width: 112px; }
+            .header-actions .icon-btn { width: 30px; }
+            .brand { font-size: 15px; }
+        }
+
         /* ========== HERO ========== */
         .hero {
             position: relative;
@@ -1231,19 +1266,19 @@
                     <em class="fas fa-bars"></em>
                 </button>
                 <a class="brand" href="#">
-                    <em class="fas fa-store-alt"></em>
+                    <span class="brand-emoji" aria-hidden="true">🏬</span>
                     <span>TVS <span class="accent">Battala Shop</span></span>
                 </a>
             </div>
 
             <nav class="main-nav" id="mainNav" aria-label="Main navigation">
                 <ul>
-                    <li><a href="#" class="active"><i class="fas fa-home"></i> Home</a></li>
-                    <li><a href="#categories"><i class="fas fa-th-large"></i> Categories</a></li>
-                    <li><a href="#products"><i class="fas fa-fire"></i> Trending</a></li>
-                    <li><a href="#deals"><i class="fas fa-tag"></i> Deals</a></li>
-                    <li><a href="#testimonials"><i class="fas fa-star"></i> Reviews</a></li>
-                    <li><a href="profile.jsp"><i class="far fa-user-circle"></i> Profile</a></li>
+                    <li><a href="#" class="active"><span class="nav-emoji" aria-hidden="true">🏠</span> Home</a></li>
+                    <li><a href="#categories"><span class="nav-emoji" aria-hidden="true">🧩</span> Categories</a></li>
+                    <li><a href="#products"><span class="nav-emoji" aria-hidden="true">🔥</span> Trending</a></li>
+                    <li><a href="#deals"><span class="nav-emoji" aria-hidden="true">🏷️</span> Deals</a></li>
+                    <li><a href="#testimonials"><span class="nav-emoji" aria-hidden="true">⭐</span> Reviews</a></li>
+                    <li><a href="profile.jsp"><span class="nav-emoji" aria-hidden="true">😎</span> Profile</a></li>
                 </ul>
             </nav>
 
@@ -1254,13 +1289,13 @@
                 </div>
 
                 <div class="header-actions">
-                    <button class="icon-btn" id="themeToggle" type="button" title="Switch to dark mode" aria-label="Switch to dark mode" aria-pressed="false"><i class="fas fa-moon" aria-hidden="true"></i></button>
+                    <button class="icon-btn" id="themeToggle" type="button" title="Switch to dark mode" aria-label="Switch to dark mode" aria-pressed="false"><span aria-hidden="true">🌙</span></button>
                     
-                    <a class="icon-btn" href="profile.jsp" title="My profile" aria-label="My profile"><i class="far fa-user"></i></a>
-                    <button class="icon-btn" id="wishlistBtn" title="Favorites" aria-label="Favorites"><i class="far fa-heart"></i></button>
+                    <a class="icon-btn" href="profile.jsp" title="My profile" aria-label="My profile"><span aria-hidden="true">🧑</span></a>
+                    <button class="icon-btn" id="wishlistBtn" title="Favorites" aria-label="Favorites"><span aria-hidden="true">💖</span></button>
                     <div class="cart-wrap">
                         <button class="icon-btn" id="cartBtn" title="Cart" aria-label="Cart">
-                            <i class="fas fa-shopping-bag"></i>
+                            <span aria-hidden="true">🛍️</span>
                         </button>
                         <span class="cart-count" id="cartCount">0</span>
                     </div>
@@ -1277,8 +1312,8 @@
                     <li><a href="#products"><i class="fas fa-fire"></i> Trending</a></li>
                     <li><a href="#deals"><i class="fas fa-tag"></i> Deals</a></li>
                     <li><a href="#testimonials"><i class="fas fa-star"></i> Reviews</a></li>
-                    <li><a href="#profile"><i class="far fa-user-circle"></i> Profile</a></li>
-                    <li><a href="#"><i class="far fa-heart"></i> Wishlist</a></li>
+                    <li><a href="profile.jsp"><span class="nav-emoji" aria-hidden="true">😎</span> Profile</a></li>
+                    <li><a href="favorites.jsp"><span class="nav-emoji" aria-hidden="true">💖</span> Favorites</a></li>
                 </ul>
             </div>
         </div>
