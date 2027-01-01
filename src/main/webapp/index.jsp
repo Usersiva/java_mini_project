@@ -243,6 +243,9 @@
         .cart-wrap {
             position: relative;
         }
+        .wish-btn.is-favorite { color: #d94d68 !important; }
+        .wish-btn.is-favorite i { animation: heartPop .25s ease; }
+        @keyframes heartPop { 50% { transform: scale(1.35); } }
         .cart-count {
             position: absolute;
             top: -2px;
@@ -1240,7 +1243,7 @@
                     <li><a href="#products"><i class="fas fa-fire"></i> Trending</a></li>
                     <li><a href="#deals"><i class="fas fa-tag"></i> Deals</a></li>
                     <li><a href="#testimonials"><i class="fas fa-star"></i> Reviews</a></li>
-                    <li><a href="#profile"><i class="far fa-user-circle"></i> Profile</a></li>
+                    <li><a href="profile.jsp"><i class="far fa-user-circle"></i> Profile</a></li>
                 </ul>
             </nav>
 
@@ -1253,8 +1256,8 @@
                 <div class="header-actions">
                     <button class="icon-btn" id="themeToggle" type="button" title="Switch to dark mode" aria-label="Switch to dark mode" aria-pressed="false"><i class="fas fa-moon" aria-hidden="true"></i></button>
                     
-                    <a class="icon-btn" href="#profile" title="My profile" aria-label="My profile"><i class="far fa-user"></i></a>
-                    <button class="icon-btn" title="Wishlist" aria-label="Wishlist"><i class="far fa-heart"></i></button>
+                    <a class="icon-btn" href="profile.jsp" title="My profile" aria-label="My profile"><i class="far fa-user"></i></a>
+                    <button class="icon-btn" id="wishlistBtn" title="Favorites" aria-label="Favorites"><i class="far fa-heart"></i></button>
                     <div class="cart-wrap">
                         <button class="icon-btn" id="cartBtn" title="Cart" aria-label="Cart">
                             <i class="fas fa-shopping-bag"></i>
@@ -1565,6 +1568,23 @@
         // STATE
         // ============================================================
         const CART_STORAGE_KEY = 'tvsBattalaCart';
+        const FAVORITES_STORAGE_KEY = 'tvsBattalaFavorites';
+        function readFavorites() {
+            try { const value = JSON.parse(localStorage.getItem(FAVORITES_STORAGE_KEY) || '[]'); return Array.isArray(value) ? value : []; }
+            catch (error) { return []; }
+        }
+        function toggleFavorite(productId, button) {
+            const product = PRODUCTS.find(item => item.id === productId);
+            if (!product) return;
+            let favorites = readFavorites();
+            const exists = favorites.some(item => item.id === productId);
+            favorites = exists ? favorites.filter(item => item.id !== productId) : [...favorites, { id: product.id, title: product.title, price: product.price, image: product.img, category: product.category }];
+            localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(favorites));
+            const active = !exists;
+            button.classList.toggle('is-favorite', active);
+            button.innerHTML = active ? '<i class="fas fa-heart"></i>' : '<i class="far fa-heart"></i>';
+            button.setAttribute('aria-label', active ? 'Remove from favorites' : 'Add to favorites');
+        }
         let cartItems = [];
         try {
             const savedCart = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || '[]');
@@ -1636,7 +1656,7 @@
                     <div class="img-wrap">
                         <img src="${p.img}" alt="${escapeHtml(p.title)}" loading="lazy">
                         ${badgeHtml}
-                        <button class="wish-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                        <button class="wish-btn" data-wish-id="${p.id}" aria-label="Add to favorites"><i class="far fa-heart"></i></button>
                     </div>
                     <div class="body">
                         <div class="category-tag">${p.category}</div>
@@ -1654,6 +1674,14 @@
                     </div>
                 `;
                 productsGrid.appendChild(el);
+            });
+
+            // Wishlist buttons
+            productsGrid.querySelectorAll('.wish-btn').forEach(btn => {
+                const id = Number(btn.dataset.wishId);
+                const saved = readFavorites().some(item => item.id === id);
+                if (saved) { btn.classList.add('is-favorite'); btn.innerHTML = '<i class="fas fa-heart"></i>'; }
+                btn.addEventListener('click', () => toggleFavorite(id, btn));
             });
 
             // Add to cart listeners
@@ -1873,7 +1901,8 @@
             }, 3500);
         });
 
-        // Open the dedicated cart page.
+        // Open dedicated shopping pages.
+        document.getElementById('wishlistBtn').addEventListener('click', () => { window.location.href = 'favorites.jsp'; });
         document.getElementById('cartBtn').addEventListener('click', () => {
             window.location.href = 'cart.jsp';
         });
